@@ -1,0 +1,21 @@
+{
+  "name": "aerospike-nodejs-crud",
+  "version": "1.0.0",
+  "description": "Node.js CRUD backend for Aerospike using Express.js",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js"
+  },
+  "dependencies": {
+    "aerospike": "^5.4.0",
+    "dotenv": "^16.0.3",
+    "express": "^4.18.2"
+  },
+  "devDependencies": {
+    "nodemon": "^2.0.22"
+  },
+  "keywords": ["aerospike", "nodejs", "express", "crud", "api"],
+  "author": "",
+  "license": "MIT"
+}

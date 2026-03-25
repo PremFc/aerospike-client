@@ -1,0 +1,131 @@
+{
+  "info": {
+    "_postman_id": "aerospike-crud-api-collection-dynamic-set",
+    "name": "Aerospike CRUD API (Dynamic Set)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Get All Sets",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/sets",
+          "host": ["{{base_url}}"],
+          "path": ["sets"]
+        }
+      }
+    },
+    {
+      "name": "Create Record (Dynamic Set)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"key\": \"{{key}}\",\n  \"bins\": {\n    \"name\": \"John Doe\",\n    \"age\": 30\n  }\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/records/{{set}}",
+          "host": ["{{base_url}}"],
+          "path": ["records", "{{set}}"]
+        }
+      }
+    },
+    {
+      "name": "Get Record by Key (Dynamic Set)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/records/{{set}}/{{key}}",
+          "host": ["{{base_url}}"],
+          "path": ["records", "{{set}}", "{{key}}"]
+        }
+      }
+    },
+    {
+      "name": "Update Record (Dynamic Set)",
+      "request": {
+        "method": "PUT",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"bins\": {\n    \"name\": \"Jane Doe\",\n    \"age\": 31\n  }\n}"
+        },
+        "url": {
+          "raw": "{{base_url}}/records/{{set}}/{{key}}",
+          "host": ["{{base_url}}"],
+          "path": ["records", "{{set}}", "{{key}}"]
+        }
+      }
+    },
+    {
+      "name": "Delete Record (Dynamic Set)",
+      "request": {
+        "method": "DELETE",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/records/{{set}}/{{key}}",
+          "host": ["{{base_url}}"],
+          "path": ["records", "{{set}}", "{{key}}"]
+        }
+      }
+    },
+    {
+      "name": "List Records (Pagination)",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/records/{{set}}?limit={{limit}}&offset={{offset}}",
+          "host": ["{{base_url}}"],
+          "path": ["records", "{{set}}"],
+          "query": [
+            { "key": "limit", "value": "{{limit}}" },
+            { "key": "offset", "value": "{{offset}}" }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Clear Set",
+      "request": {
+        "method": "POST",
+        "header": [],
+        "url": {
+          "raw": "{{base_url}}/records/{{set}}/clear",
+          "host": ["{{base_url}}"],
+          "path": ["records", "{{set}}", "clear"]
+        }
+      }
+    }
+  ],
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8080"
+    },
+    {
+      "key": "set",
+      "value": "demo"
+    },
+    {
+      "key": "key",
+      "value": "sampleKey"
+    },
+    {
+      "key": "limit",
+      "value": "10"
+    },
+    {
+      "key": "offset",
+      "value": "0"
+    }
+  ]
+}
